@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AutoRent Tangerang City | Rental Mobil Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+:root {
+  --bg:    #060608;
+  --bg2:   #0D0D14;
+  --bg3:   #141420;
+  --accent:#FF4820;
+  --gold:  #FFB800;
+  --text:  #F0EDE8;
+  --muted: #555;
+  --dim:   rgba(240,237,232,0.18);
+  --border:rgba(255,255,255,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;cursor:none;}
+
+/* ─── CURSOR ─── */
+.cursor{position:fixed;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;}
+.cursor-ring{position:fixed;width:38px;height:38px;border:1.5px solid rgba(255,72,32,0.6);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:22px 64px;display:flex;align-items:center;justify-content:space-between;transition:all .5s;}
+nav.solid{background:rgba(6,6,8,.88);backdrop-filter:blur(24px);padding:14px 64px;border-bottom:1px solid var(--border);}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;color:var(--text);text-decoration:none;}
+.logo span{color:var(--accent);}
+.nav-links{display:flex;gap:38px;list-style:none;}
+.nav-links a{color:rgba(240,237,232,.6);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.4px;transition:color .3s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{background:var(--accent)!important;color:#fff!important;padding:10px 26px;border-radius:6px;font-weight:700!important;}
+
+/* ─── HERO ─── */
+.hero{position:relative;height:100vh;min-height:680px;display:flex;align-items:center;overflow:hidden;padding:0 64px;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 72% 50%,rgba(255,72,32,.13) 0%,transparent 65%),radial-gradient(ellipse 45% 40% at 18% 72%,rgba(255,184,0,.05) 0%,transparent 55%);}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:64px 64px;opacity:.7;}
+.hero-noise{position:absolute;inset:0;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+.hero-content{position:relative;z-index:2;max-width:680px;}
+.badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,72,32,.1);border:1px solid rgba(255,72,32,.28);color:var(--accent);padding:6px 16px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:34px;}
+.badge-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.6);}}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(78px,11vw,152px);line-height:.88;letter-spacing:-1px;}
+.hero-title .line{display:block;overflow:hidden;}
+.hero-title .line span{display:block;}
+.hero-title .red{color:var(--accent);}
+.hero-sub{font-size:15px;color:rgba(240,237,232,.5);max-width:420px;line-height:1.75;margin:28px 0 48px;font-weight:300;}
+.hero-btns{display:flex;gap:14px;}
+
+/* ─── BUTTONS ─── */
+.btn{display:inline-flex;align-items:center;gap:9px;padding:16px 34px;border-radius:7px;font-family:'Sora',sans-serif;font-size:13px;font-weight:700;letter-spacing:.4px;text-decoration:none;border:none;cursor:pointer;transition:all .35s;}
+.btn-fire{background:var(--accent);color:#fff;}
+.btn-fire:hover{transform:translateY(-3px);box-shadow:0 24px 60px rgba(255,72,32,.4);}
+.btn-outline{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.15);}
+.btn-outline:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.35);}
+
+/* ─── HERO VISUAL ─── */
+.hero-vis{position:absolute;right:0;top:50%;transform:translateY(-50%);width:54%;display:flex;align-items:center;justify-content:center;}
+.car-svg{width:100%;max-width:760px;filter:drop-shadow(0 40px 80px rgba(255,72,32,.28));}
+
+/* ─── FLOAT TAGS ─── */
+.ftag{position:absolute;background:rgba(13,13,20,.92);border:1px solid var(--border);backdrop-filter:blur(20px);border-radius:14px;padding:15px 22px;z-index:3;}
+.ftag .fl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:5px;}
+.ftag .fv{font-size:22px;font-weight:800;}
+.ftag .fs{font-size:11px;color:var(--muted);margin-top:2px;}
+.ftag.t1{bottom:26%;right:50%;}
+.ftag.t2{top:26%;right:7%;}
+
+/* ─── SCROLL HINT ─── */
+.scroll-hint{position:absolute;bottom:38px;left:64px;display:flex;align-items:center;gap:12px;font-size:11px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;}
+.sh-bar{width:44px;height:1px;background:var(--muted);overflow:hidden;position:relative;}
+.sh-bar::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--accent);animation:scanbar 2.2s ease-in-out infinite;}
+@keyframes scanbar{from{left:-100%;}to{left:100%;}}
+
+/* ─── MARQUEE ─── */
+.ticker{padding:20px 0;overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);}
+.ticker-track{display:flex;gap:56px;animation:tick 22s linear infinite;width:max-content;}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.tick-item{display:flex;align-items:center;gap:14px;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:2.5px;color:rgba(240,237,232,.22);white-space:nowrap;}
+.tick-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.6;flex-shrink:0;}
+
+/* ─── STATS ─── */
+.stats{padding:80px 64px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;border-bottom:1px solid var(--border);}
+.stat{opacity:0;transform:translateY(28px);}
+.snum{font-family:'Bebas Neue',sans-serif;font-size:68px;line-height:1;display:flex;align-items:baseline;gap:4px;}
+.snum .sfx{font-size:38px;color:var(--accent);}
+.slabel{font-size:13px;color:var(--muted);margin-top:7px;letter-spacing:.4px;}
+
+/* ─── SECTION ─── */
+.section{padding:120px 64px;}
+.sec-head{margin-bottom:72px;opacity:0;transform:translateY(28px);}
+.sec-tag{display:inline-flex;align-items:center;gap:10px;font-size:11px;color:var(--accent);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:18px;}
+.sec-tag::before{content:'';width:22px;height:1.5px;background:var(--accent);}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(50px,7vw,86px);line-height:.92;letter-spacing:-.5px;}
+.sec-title .d{color:var(--dim);}
+
+/* ─── FLEET ─── */
+.fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.car-card{background:var(--bg2);border:1px solid var(--border);border-radius:18px;overflow:hidden;opacity:0;transform:translateY(38px);cursor:pointer;transition:border-color .35s,transform .35s;}
+.car-card:hover{border-color:rgba(255,72,32,.35);transform:translateY(-6px)!important;}
+.car-card:hover .cvw svg{transform:scale(1.04)translateX(4px);}
+.car-card:hover .ccta{background:var(--accent);border-color:var(--accent);color:#fff;}
+.cvw{height:198px;overflow:hidden;background:linear-gradient(135deg,var(--bg3) 0%,var(--bg2) 100%);display:flex;align-items:center;justify-content:center;position:relative;}
+.cvw svg{width:82%;transition:transform .55s cubic-bezier(.4,0,.2,1);}
+.cbadge{position:absolute;top:15px;left:15px;font-size:10px;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:1.2px;text-transform:uppercase;}
+.cbadge.hot{background:rgba(255,72,32,.15);border:1px solid rgba(255,72,32,.3);color:var(--accent);}
+.cbadge.lux{background:rgba(255,184,0,.12);border:1px solid rgba(255,184,0,.3);color:var(--gold);}
+.cbody{padding:24px;}
+.ccat{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;}
+.cname{font-family:'Bebas Neue',sans-serif;font-size:31px;letter-spacing:.5px;margin-bottom:4px;}
+.cspecs{display:flex;gap:14px;margin:14px 0;flex-wrap:wrap;}
+.cspec{font-size:11px;color:rgba(240,237,232,.45);}
+.cfoot{display:flex;align-items:center;justify-content:space-between;padding-top:15px;border-top:1px solid var(--border);}
+.cprice{font-family:'Bebas Neue',sans-serif;font-size:27px;}
+.cprice span{font-family:'Sora',sans-serif;font-size:11px;color:var(--muted);font-weight:400;}
+.ccta{padding:9px 19px;border:1px solid rgba(255,255,255,.14);border-radius:6px;background:transparent;color:var(--text);font-family:'Sora',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .3s;}
+
+/* ─── FEATURES ─── */
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:20px;overflow:hidden;}
+.feat{background:var(--bg);padding:48px;opacity:0;transform:translateY(18px);transition:background .35s;}
+.feat:hover{background:var(--bg2);}
+.feat-icon{width:58px;height:58px;background:rgba(255,72,32,.09);border:1px solid rgba(255,72,32,.2);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:27px;margin-bottom:24px;}
+.feat-title{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.5px;margin-bottom:12px;}
+.feat-desc{font-size:14px;color:rgba(240,237,232,.45);line-height:1.75;}
+
+/* ─── STEPS ─── */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative;}
+.steps::before{content:'';position:absolute;top:38px;left:9%;right:9%;height:1px;background:linear-gradient(90deg,transparent,var(--border),rgba(255,72,32,.4),var(--border),transparent);}
+.step{padding:0 28px;opacity:0;transform:translateY(28px);}
+.step-n{width:76px;height:76px;background:var(--bg2);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--accent);margin-bottom:30px;position:relative;z-index:1;transition:all .3s;}
+.step:hover .step-n{background:rgba(255,72,32,.1);border-color:rgba(255,72,32,.4);}
+.step-t{font-family:'Bebas Neue',sans-serif;font-size:23px;margin-bottom:10px;}
+.step-d{font-size:13px;color:rgba(240,237,232,.4);line-height:1.8;}
+
+/* ─── TESTI ─── */
+.testi-sec{padding:120px 64px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:72px;}
+.tcard{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:36px;opacity:0;transform:translateY(28px);transition:border-color .35s;}
+.tcard:hover{border-color:rgba(255,72,32,.2);}
+.tstars{font-size:14px;margin-bottom:18px;letter-spacing:2px;}
+.ttext{font-size:14px;color:rgba(240,237,232,.58);line-height:1.85;margin-bottom:24px;}
+.tauthor{display:flex;align-items:center;gap:13px;}
+.tavatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;flex-shrink:0;}
+.tname{font-weight:600;font-size:14px;}
+.tmeta{font-size:11px;color:var(--muted);}
+
+/* ─── CTA ─── */
+.cta-sec{padding:140px 64px;text-align:center;position:relative;overflow:hidden;}
+.cta-blob{position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(255,72,32,.11) 0%,transparent 68%);}
+.cta-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(60px,10vw,120px);line-height:.88;letter-spacing:-1px;position:relative;z-index:1;opacity:0;}
+.cta-sub{font-size:15px;color:rgba(240,237,232,.42);margin:24px auto 50px;max-width:460px;line-height:1.75;position:relative;z-index:1;opacity:0;}
+.cta-action{position:relative;z-index:1;opacity:0;}
+.btn-xl{padding:20px 60px;font-size:15px;border-radius:8px;}
+
+/* ─── FOOTER ─── */
+footer{padding:56px 64px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+.flogo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;}
+.flogo span{color:var(--accent);}
+.fcopy{font-size:12px;color:var(--muted);}
+.flinks{display:flex;gap:30px;}
+.flinks a{color:var(--muted);text-decoration:none;font-size:12px;transition:color .3s;}
+.flinks a:hover{color:var(--text);}
+
+/* ─── ACCENT LINE ─── */
+.line-accent{display:block;width:42px;height:3px;background:var(--accent);border-radius:2px;margin-bottom:12px;}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curR"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">AUTO<span>RENT</span></a>
+  <ul class="nav-links">
+    <li><a href="#fleet">Armada</a></li>
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#cara">Cara Pesan</a></li>
+    <li><a href="#testi">Testimoni</a></li>
+    <li><a href="#kontak" class="nav-cta">Booking Sekarang</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-noise"></div>
+
+  <div class="hero-content" id="hcontent">
+    <div class="badge"><span class="badge-dot"></span> 📍 Tangerang City, Banten</div>
+    <h1 class="hero-title">
+      <span class="line"><span id="l1">RENTAL</span></span>
+      <span class="line"><span id="l2">MOBIL</span></span>
+      <span class="line"><span id="l3" class="red">PREMIUM.</span></span>
+    </h1>
+    <p class="hero-sub" id="hsub">Pengalaman berkendara terbaik di Tangerang. Armada lengkap, harga terjangkau, layanan 24/7 — siap antar-jemput ke lokasi Anda.</p>
+    <div class="hero-btns" id="hbtns">
+      <a href="#fleet" class="btn btn-fire">🚗 Lihat Armada</a>
+      <a href="https://wa.me/6281234567890" class="btn btn-outline">💬 WhatsApp Kami</a>
+    </div>
+  </div>
+
+  <!-- Hero Car SVG -->
+  <div class="hero-vis" id="hvis">
+    <svg class="car-svg" viewBox="0 0 920 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1C1C2E"/><stop offset="100%" stop-color="#0D0D14"/></linearGradient>
+        <linearGradient id="roofG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#262640"/><stop offset="100%" stop-color="#1A1A2E"/></linearGradient>
+        <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5599FF" stop-opacity=".28"/><stop offset="100%" stop-color="#3366BB" stop-opacity=".08"/></linearGradient>
+        <linearGradient id="wheelG" cx="50%" cy="50%" r="50%" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#2A2A3A"/><stop offset="65%" stop-color="#111118"/><stop offset="100%" stop-color="#060608"/></linearGradient>
+        <radialGradient id="glowR" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="rgba(255,72,32,.3)"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+        <filter id="fglow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- Ground shadow -->
+      <ellipse cx="460" cy="388" rx="330" ry="18" fill="rgba(255,72,32,.06)"/>
+      <!-- Body -->
+      <path d="M110 298 L88 250 Q82 228 100 218 L185 196 Q248 158 375 136 L540 130 Q625 126 675 142 L782 175 Q832 194 848 224 L862 254 L860 298 Q858 314 836 318 L134 318 Q110 314 110 298Z" fill="url(#bodyG)" stroke="rgba(255,72,32,.28)" stroke-width="1.5"/>
+      <!-- Roof -->
+      <path d="M258 198 Q298 148 400 128 L540 122 Q622 119 662 136 L748 175 L705 200Z" fill="url(#roofG)"/>
+      <!-- Windshield -->
+      <path d="M388 134 Q358 164 322 196 L495 196 L526 134Z" fill="url(#glassG)" stroke="rgba(100,160,255,.18)" stroke-width=".8"/>
+      <!-- Rear glass -->
+      <path d="M540 130 L528 196 L668 196 L703 162 Q690 140 658 132Z" fill="url(#glassG)" stroke="rgba(100,160,255,.18)" stroke-width=".8"/>
+      <!-- Side window trim -->
+      <rect x="329" y="152" width="96" height="40" rx="5" fill="url(#glassG)" opacity=".45"/>
+      <rect x="434" y="150" width="90" height="42" rx="5" fill="url(#glassG)" opacity=".45"/>
+      <!-- Pillar -->
+      <line x1="502" y1="196" x2="495" y2="316" stroke="rgba(255,255,255,.06)" stroke-width="2"/>
+      <!-- Door handles -->
+      <rect x="374" y="265" width="34" height="7" rx="3.5" fill="rgba(255,72,32,.55)" filter="url(#fglow)"/>
+      <rect x="548" y="265" width="34" height="7" rx="3.5" fill="rgba(255,72,32,.55)" filter="url(#fglow)"/>
+      <!-- Headlight assembly -->
+      <path d="M110 252 L138 238 Q150 234 164 242 L166 268 L106 270Z" fill="rgba(255,210,100,.12)" stroke="rgba(255,210,100,.35)" stroke-width="1"/>
+      <path d="M112 254 L138 241 L162 250 L161 266 L113 266Z" fill="rgba(255,230,140,.08)"/>
+      <ellipse cx="115" cy="257" rx="18" ry="7" fill="rgba(255,210,90,.25)"/>
+      <!-- DRL strip -->
+      <rect x="120" y="236" width="40" height="3" rx="1.5" fill="rgba(255,255,255,.35)"/>
+      <!-- Taillight -->
+      <rect x="814" y="244" width="38" height="34" rx="5" fill="rgba(255,30,30,.25)" stroke="rgba(255,50,50,.45)" stroke-width="1"/>
+      <rect x="819" y="249" width="28" height="24" rx="3" fill="rgba(255,50,50,.15)"/>
+      <!-- Grille -->
+      <path d="M94 272 L118 258 L166 258 L170 278 L98 282Z" fill="#0D0D14" stroke="rgba(255,72,32,.38)" stroke-width="1"/>
+      <line x1="100" y1="262" x2="166" y2="260" stroke="rgba(255,72,32,.28)" stroke-width="1"/>
+      <line x1="100" y1="268" x2="167" y2="266" stroke="rgba(255,72,32,.28)" stroke-width="1"/>
+      <line x1="100" y1="274" x2="167" y2="272" stroke="rgba(255,72,32,.22)" stroke-width="1"/>
+      <!-- Emblem -->
+      <circle cx="150" cy="290" r="9" fill="#1A1A2E" stroke="rgba(255,72,32,.55)" stroke-width="1.5"/>
+      <text x="150" y="295" text-anchor="middle" fill="#FF4820" font-size="9" font-weight="900">A</text>
+      <!-- Spoiler -->
+      <rect x="656" y="120" width="65" height="7" rx="3.5" fill="rgba(255,72,32,.28)" stroke="rgba(255,72,32,.4)" stroke-width="1"/>
+      <!-- Accent stripe -->
+      <path d="M175 272 L805 268" stroke="rgba(255,72,32,.12)" stroke-width="2" stroke-dasharray="10 5"/>
+      <!-- ── WHEEL FRONT ── -->
+      <circle cx="222" cy="318" r="66" fill="#08080C" stroke="rgba(255,255,255,.04)" stroke-width="2"/>
+      <circle cx="222" cy="318" r="58" fill="#111118"/>
+      <circle cx="222" cy="318" r="42" fill="#0D0D14" stroke="rgba(255,72,32,.18)" stroke-width="1"/>
+      <line x1="222" y1="278" x2="222" y2="358" stroke="rgba(210,210,230,.28)" stroke-width="3.5"/>
+      <line x1="182" y1="318" x2="262" y2="318" stroke="rgba(210,210,230,.28)" stroke-width="3.5"/>
+      <line x1="194" y1="290" x2="250" y2="346" stroke="rgba(210,210,230,.22)" stroke-width="3"/>
+      <line x1="250" y1="290" x2="194" y2="346" stroke="rgba(210,210,230,.22)" stroke-width="3"/>
+      <circle cx="222" cy="318" r="14" fill="#1A1A2E" stroke="rgba(255,72,32,.55)" stroke-width="2"/>
+      <circle cx="222" cy="318" r="5" fill="var(--accent)" opacity=".6"/>
+      <!-- ── WHEEL REAR ── -->
+      <circle cx="715" cy="318" r="66" fill="#08080C" stroke="rgba(255,255,255,.04)" stroke-width="2"/>
+      <circle cx="715" cy="318" r="58" fill="#111118"/>
+      <circle cx="715" cy="318" r="42" fill="#0D0D14" stroke="rgba(255,72,32,.18)" stroke-width="1"/>
+      <line x1="715" y1="278" x2="715" y2="358" stroke="rgba(210,210,230,.28)" stroke-width="3.5"/>
+      <line x1="675" y1="318" x2="755" y2="318" stroke="rgba(210,210,230,.28)" stroke-width="3.5"/>
+      <line x1="687" y1="290" x2="743" y2="346" stroke="rgba(210,210,230,.22)" stroke-width="3"/>
+      <line x1="743" y1="290" x2="687" y2="346" stroke="rgba(210,210,230,.22)" stroke-width="3"/>
+      <circle cx="715" cy="318" r="14" fill="#1A1A2E" stroke="rgba(255,72,32,.55)" stroke-width="2"/>
+      <circle cx="715" cy="318" r="5" fill="var(--accent)" opacity=".6"/>
+    </svg>
+  </div>
+
+  <!-- Float Tags -->
+  <div class="ftag t1" id="ft1">
+    <div class="fl">Harga Mulai</div>
+    <div class="fv" style="color:var(--text)">Rp 250<span style="color:var(--accent)">K</span></div>
+    <div class="fs">per hari · driver tersedia</div>
+  </div>
+  <div class="ftag t2" id="ft2">
+    <div class="fl">Armada Ready</div>
+    <div class="fv" style="color:var(--text)">50<span style="color:var(--accent)">+</span></div>
+    <div class="fs">unit siap sekarang</div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint" id="scrhint">
+    <div class="sh-bar"></div> Scroll
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="ticker">
+    <div class="tick-item"><span class="tick-dot"></span>TOYOTA AVANZA</div>
+    <div class="tick-item"><span class="tick-dot"></span>TOYOTA INNOVA</div>
+    <div class="tick-item"><span class="tick-dot"></span>TOYOTA ALPHARD</div>
+    <div class="tick-item"><span class="tick-dot"></span>HONDA JAZZ</div>
+    <div class="tick-item"><span class="tick-dot"></span>TOYOTA FORTUNER</div>
+    <div class="tick-item"><span class="tick-dot"></span>DAIHATSU XENIA</div>
+    <div class="tick-item"><span class="tick-dot"></span>MITSUBISHI PAJERO</div>
+    <div class="tick-item"><span class="tick-dot"></span>BMW 3 SERIES</div>
+    <div class="tick-item"><span class="tick-dot"></span>TOYOTA AVANZA</div>
+    <div class="tick-item"><span class="tick-dot"></span>TOYOTA INNOVA</div>
+    <div class="tick-item"><span class="tick-dot"></span>TOYOTA ALPHARD</div>
+    <div class="tick-item"><span class="tick-dot"></span>HONDA JAZZ</div>
+    <div class="tick-item"><span class="tick-dot"></span>TOYOTA FORTUNER</div>
+    <div class="tick-item"><span class="tick-dot"></span>DAIHATSU XENIA</div>
+    <div class="tick-item"><span class="tick-dot"></span>MITSUBISHI PAJERO</div>
+    <div class="tick-item"><span class="tick-dot"></span>BMW 3 SERIES</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stat"><div class="snum"><span class="counter" data-t="50">0</span><span class="sfx">+</span></div><div class="slabel">Unit Armada Siap</div></div>
+  <div class="stat"><div class="snum"><span class="counter" data-t="5">0</span><span class="sfx">K+</span></div><div class="slabel">Pelanggan Puas</div></div>
+  <div class="stat"><div class="snum"><span class="counter" data-t="8">0</span><span class="sfx">+</span></div><div class="slabel">Tahun Pengalaman</div></div>
+  <div class="stat"><div class="snum"><span class="counter" data-t="4.9" data-dec="1">0</span><span class="sfx">★</span></div><div class="slabel">Rating Google</div></div>
+</section>
+
+<!-- FLEET -->
+<section class="section" id="fleet">
+  <div class="sec-head">
+    <div class="sec-tag">Armada Kami</div>
+    <h2 class="sec-title">PILIH MOBIL<br><span class="d">SESUAI KEBUTUHAN</span></h2>
+  </div>
+  <div class="fleet-grid">
+
+    <!-- Card 1: Avanza -->
+    <div class="car-card">
+      <div class="cvw">
+        <svg viewBox="0 0 420 190" fill="none">
+          <ellipse cx="210" cy="178" rx="165" ry="9" fill="rgba(255,72,32,.05)"/>
+          <path d="M38 128 L28 104 Q24 90 38 82 L100 66 Q135 50 195 44 L255 42 Q298 40 328 54 L376 76 Q396 88 396 108 L394 130 Q392 142 375 145 L56 145 Q38 141 38 128Z" fill="#131318" stroke="rgba(255,72,32,.2)" stroke-width="1.2"/>
+          <path d="M108 80 Q130 55 196 44 L255 42 Q295 40 325 56 L365 76 L330 84Z" fill="#1A1A2E"/>
+          <path d="M162 48 Q152 72 138 82 L208 82 L225 48Z" fill="rgba(80,130,255,.2)"/>
+          <path d="M232 48 L225 82 L308 82 L330 66 Q320 50 290 46Z" fill="rgba(80,130,255,.2)"/>
+          <circle cx="96" cy="147" r="26" fill="#09090E" stroke="rgba(255,72,32,.15)" stroke-width="1"/>
+          <circle cx="96" cy="147" r="19" fill="#131318"/>
+          <line x1="96" y1="129" x2="96" y2="165" stroke="rgba(200,210,230,.28)" stroke-width="2"/>
+          <line x1="78" y1="147" x2="114" y2="147" stroke="rgba(200,210,230,.28)" stroke-width="2"/>
+          <circle cx="96" cy="147" r="7" fill="#1A1A2E" stroke="rgba(255,72,32,.5)" stroke-width="1.5"/>
+          <circle cx="332" cy="147" r="26" fill="#09090E" stroke="rgba(255,72,32,.15)" stroke-width="1"/>
+          <circle cx="332" cy="147" r="19" fill="#131318"/>
+          <line x1="332" y1="129" x2="332" y2="165" stroke="rgba(200,210,230,.28)" stroke-width="2"/>
+          <line x1="314" y1="147" x2="350" y2="147" stroke="rgba(200,210,230,.28)" stroke-width="2"/>
+          <circle cx="332" cy="147" r="7" fill="#1A1A2E" stroke="rgba(255,72,32,.5)" stroke-width="1.5"/>
+          <path d="M30 118 L50 108 L78 108 L80 120 L28 122Z" fill="rgba(255,210,80,.1)" stroke="rgba(255,210,80,.25)" stroke-width=".6"/>
+        </svg>
+        <div class="cbadge hot">BESTSELLER</div>
+      </div>
+      <div class="cbody">
+        <div class="ccat">MPV · 7 Penumpang</div>
+        <div class="cname">Toyota Avanza</div>
+        <div class="cspecs">
+          <div class="cspec">⛽ Bensin</div>
+          <div class="cspec">❄️ AC Double</div>
+          <div class="cspec">🎵 Audio</div>
+          <div class="cspec">📱 Charger</div>
+        </div>
+        <div class="cfoot">
+          <div class="cprice">Rp 280K <span>/ hari</span></div>
+          <button class="ccta" onclick="window.open('https://wa.me/6281234567890?text=Halo, saya mau booking Toyota Avanza')">Pesan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Innova -->
+    <div class="car-card">
+      <div class="cvw">
+        <svg viewBox="0 0 420 190" fill="none">
+          <ellipse cx="210" cy="178" rx="168" ry="9" fill="rgba(255,72,32,.05)"/>
+          <path d="M28 130 L18 104 Q14 88 30 80 L98 62 Q136 46 208 42 L272 40 Q322 38 355 54 L392 78 Q408 92 405 112 L402 132 Q400 144 380 147 L48 147 Q28 143 28 130Z" fill="#131318" stroke="rgba(255,72,32,.2)" stroke-width="1.2"/>
+          <path d="M120 80 Q142 53 208 42 L272 40 Q318 38 350 56 L382 78 L346 86Z" fill="#1A1A2E"/>
+          <path d="M175 46 Q163 70 148 82 L222 82 L240 46Z" fill="rgba(80,130,255,.22)"/>
+          <path d="M248 46 L240 82 L328 82 L350 66 Q340 48 306 44Z" fill="rgba(80,130,255,.22)"/>
+          <circle cx="90" cy="149" r="28" fill="#09090E" stroke="rgba(255,72,32,.15)" stroke-width="1"/>
+          <circle cx="90" cy="149" r="20" fill="#131318"/>
+          <line x1="90" y1="129" x2="90" y2="169" stroke="rgba(200,210,230,.28)" stroke-width="2.5"/>
+          <line x1="70" y1="149" x2="110" y2="149" stroke="rgba(200,210,230,.28)" stroke-width="2.5"/>
+          <circle cx="90" cy="149" r="8" fill="#1A1A2E" stroke="rgba(255,72,32,.5)" stroke-width="1.5"/>
+          <circle cx="336" cy="149" r="28" fill="#09090E" stroke="rgba(255,72,32,.15)" stroke-width="1"/>
+          <circle cx="336" cy="149" r="20" fill="#131318"/>
+          <line x1="336" y1="129" x2="336" y2="169" stroke="rgba(200,210,230,.28)" stroke-width="2.5"/>
+          <line x1="316" y1="149" x2="356" y2="149" stroke="rgba(200,210,230,.28)" stroke-width="2.5"/>
+          <circle cx="336" cy="149" r="8" fill="#1A1A2E" stroke="rgba(255,72,32,.5)" stroke-width="1.5"/>
+        </svg>
+        <div class="cbadge hot">POPULER</div>
+      </div>
+      <div class="cbody">
+        <div class="ccat">SUV · 7 Penumpang</div>
+        <div class="cname">Toyota Innova</div>
+        <div class="cspecs">
+          <div class="cspec">⛽ Diesel</div>
+          <div class="cspec">❄️ AC Rear</div>
+          <div class="cspec">🎵 Premium</div>
+          <div class="cspec">🪑 Comfort</div>
+        </div>
+        <div class="cfoot">
+          <div class="cprice">Rp 450K <span>/ hari</span></div>
+          <button class="ccta" onclick="window.open('https://wa.me/6281234567890?text=Halo, saya mau booking Toyota Innova')">Pesan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Alphard (luxury) -->
+    <div class="car-card" style="border-color:rgba(255,184,0,.12)">
+      <div class="cvw" style="background:linear-gradient(135deg,#1A1520 0%,#0D0D14 100%)">
+        <svg viewBox="0 0 420 190" fill="none">
+          <ellipse cx="210" cy="178" rx="165" ry="9" fill="rgba(255,184,0,.07)"/>
+          <path d="M22 126 L14 100 Q10 84 26 76 L100 58 Q145 40 215 36 L285 35 Q338 33 368 50 L400 74 Q416 88 412 108 L408 128 Q406 142 385 145 L40 145 Q22 140 22 126Z" fill="#13101A" stroke="rgba(255,184,0,.22)" stroke-width="1.5"/>
+          <path d="M130 74 Q156 46 218 36 L285 35 Q334 33 364 52 L392 74 L358 82Z" fill="#1A1522"/>
+          <path d="M190 40 Q176 66 160 78 L232 78 L252 40Z" fill="rgba(80,130,255,.24)"/>
+          <path d="M260 40 L252 78 L338 78 L362 62 Q350 44 314 40Z" fill="rgba(80,130,255,.24)"/>
+          <rect x="138" y="84" width="150" height="2" fill="rgba(255,184,0,.12)"/>
+          <circle cx="84" cy="147" r="28" fill="#09090C" stroke="rgba(255,184,0,.28)" stroke-width="1.5"/>
+          <circle cx="84" cy="147" r="20" fill="#13101A"/>
+          <line x1="84" y1="127" x2="84" y2="167" stroke="rgba(255,210,100,.35)" stroke-width="2.5"/>
+          <line x1="64" y1="147" x2="104" y2="147" stroke="rgba(255,210,100,.35)" stroke-width="2.5"/>
+          <line x1="70" y1="133" x2="98" y2="161" stroke="rgba(255,210,100,.2)" stroke-width="2"/>
+          <line x1="98" y1="133" x2="70" y2="161" stroke="rgba(255,210,100,.2)" stroke-width="2"/>
+          <circle cx="84" cy="147" r="8" fill="#1A1522" stroke="rgba(255,184,0,.65)" stroke-width="2"/>
+          <circle cx="342" cy="147" r="28" fill="#09090C" stroke="rgba(255,184,0,.28)" stroke-width="1.5"/>
+          <circle cx="342" cy="147" r="20" fill="#13101A"/>
+          <line x1="342" y1="127" x2="342" y2="167" stroke="rgba(255,210,100,.35)" stroke-width="2.5"/>
+          <line x1="322" y1="147" x2="362" y2="147" stroke="rgba(255,210,100,.35)" stroke-width="2.5"/>
+          <line x1="328" y1="133" x2="356" y2="161" stroke="rgba(255,210,100,.2)" stroke-width="2"/>
+          <line x1="356" y1="133" x2="328" y2="161" stroke="rgba(255,210,100,.2)" stroke-width="2"/>
+          <circle cx="342" cy="147" r="8" fill="#1A1522" stroke="rgba(255,184,0,.65)" stroke-width="2"/>
+        </svg>
+        <div class="cbadge lux">✦ LUXURY</div>
+      </div>
+      <div class="cbody">
+        <div class="ccat">Luxury MPV · 7 Penumpang</div>
+        <div class="cname">Toyota Alphard</div>
+        <div class="cspecs">
+          <div class="cspec">⛽ Hybrid</div>
+          <div class="cspec">🌟 VIP Seat</div>
+          <div class="cspec">🎵 Surround</div>
+          <div class="cspec">✨ Panoramic</div>
+        </div>
+        <div class="cfoot">
+          <div class="cprice" style="color:var(--gold)">Rp 1.2JT <span>/ hari</span></div>
+          <button class="ccta" onclick="window.open('https://wa.me/6281234567890?text=Halo, saya mau booking Toyota Alphard')" style="border-color:rgba(255,184,0,.25)">Pesan</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="layanan" style="padding-top:0">
+  <div class="sec-head">
+    <div class="sec-tag">Keunggulan</div>
+    <h2 class="sec-title">KENAPA PILIH<br><span class="d">AUTORENT?</span></h2>
+  </div>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-icon">🚗</div><div class="feat-title">Armada Terawat</div><div class="feat-desc">Semua unit dicek rutin setiap hari. AC dingin, mesin prima, interior bersih — perjalanan Anda nyaman dari awal sampai akhir.</div></div>
+    <div class="feat"><div class="feat-icon">⏰</div><div class="feat-title">Layanan 24/7</div><div class="feat-desc">Tim kami siap melayani kapan saja, termasuk tengah malam dan hari libur. Booking dadakan pun kami usahakan akomodasi.</div></div>
+    <div class="feat"><div class="feat-icon">🛡️</div><div class="feat-title">Asuransi Lengkap</div><div class="feat-desc">Setiap unit dilengkapi proteksi asuransi komprehensif. Berkendara tenang tanpa khawatir hal tak terduga di jalan.</div></div>
+    <div class="feat"><div class="feat-icon">📍</div><div class="feat-title">Antar-Jemput Gratis</div><div class="feat-desc">Mobil diantar langsung ke lokasi Anda di seluruh Tangerang. Tidak perlu ke pool — kami yang datang ke Anda.</div></div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="section" id="cara" style="padding-top:0">
+  <div class="sec-head">
+    <div class="sec-tag">Proses</div>
+    <h2 class="sec-title">CARA PESAN<br><span class="d">SUPER MUDAH</span></h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-n">01</div><div class="step-t">Pilih Mobil</div><div class="step-d">Tentukan tipe mobil sesuai kebutuhan — MPV, SUV, atau luxury. Tersedia lepas kunci atau dengan driver.</div></div>
+    <div class="step"><div class="step-n">02</div><div class="step-t">Hubungi Kami</div><div class="step-d">Chat via WhatsApp atau telepon. Tim kami konfirmasi ketersediaan dalam hitungan menit.</div></div>
+    <div class="step"><div class="step-n">03</div><div class="step-t">Konfirmasi Booking</div><div class="step-d">Lakukan pembayaran DP untuk konfirmasi reservasi. Terima transfer bank, e-wallet, dan tunai.</div></div>
+    <div class="step"><div class="step-n">04</div><div class="step-t">Mobil Siap!</div><div class="step-d">Mobil diantar ke lokasi Anda tepat waktu, bersih, dan siap melaju. Selamat menikmati perjalanan!</div></div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="testi-sec" id="testi">
+  <div class="sec-head" style="opacity:0">
+    <div class="sec-tag">Testimoni</div>
+    <h2 class="sec-title">APA KATA<br><span class="d">PELANGGAN KAMI</span></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="tcard">
+      <div class="tstars">⭐⭐⭐⭐⭐</div>
+      <p class="ttext">"Booking dadakan jam 11 malam, langsung direspons dan mobilnya antar pagi. Pelayanannya top banget, AC dingin, mobil bersih. Pasti balik lagi!"</p>
+      <div class="tauthor"><div class="tavatar" style="background:linear-gradient(135deg,#FF4820,#FF8C50)">A</div><div><div class="tname">Ahmad Rizky</div><div class="tmeta">Cipondoh, Tangerang · Google Review</div></div></div>
+    </div>
+    <div class="tcard">
+      <div class="tstars">⭐⭐⭐⭐⭐</div>
+      <p class="ttext">"Sewa Alphard buat acara nikahan, tampil kece abis! Driver ramah, tepat waktu, mobil kinclong. Worth every rupiah, highly recommended!"</p>
+      <div class="tauthor"><div class="tavatar" style="background:linear-gradient(135deg,#7B2FBE,#9D4EDD)">S</div><div><div class="tname">Siti Rahmawati</div><div class="tmeta">Karawaci, Tangerang · Google Review</div></div></div>
+    </div>
+    <div class="tcard">
+      <div class="tstars">⭐⭐⭐⭐⭐</div>
+      <p class="ttext">"Sudah 3× sewa Innova ke Bandung. Selalu oke, harga bersaing, ga ada biaya tersembunyi. Tim CS fast response, recommended banget!"</p>
+      <div class="tauthor"><div class="tavatar" style="background:linear-gradient(135deg,#0F766E,#14B8A6)">B</div><div><div class="tname">Budi Santoso</div><div class="tmeta">Cikupa, Tangerang · Google Review</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" id="kontak">
+  <div class="cta-blob"></div>
+  <h2 class="cta-title">SIAP UNTUK<br><span style="color:var(--accent)">MELAJU?</span></h2>
+  <p class="cta-sub">Hubungi kami sekarang dan dapatkan penawaran terbaik untuk perjalanan Anda di Tangerang dan sekitarnya.</p>
+  <div class="cta-action">
+    <a href="https://wa.me/6281234567890?text=Halo%20AutoRent,%20saya%20mau%20booking%20mobil" class="btn btn-fire btn-xl">💬 WhatsApp Sekarang</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">AUTO<span>RENT</span></div>
+  <div class="fcopy">© 2025 AutoRent Tangerang City. All rights reserved.</div>
+  <div class="flinks">
+    <a href="#">Syarat & Ketentuan</a>
+    <a href="#">Privasi</a>
+    <a href="#">Kontak</a>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ── CURSOR ── */
+const cur = document.getElementById('cur');
+const curR = document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;gsap.to(cur,{x:mx,y:my,duration:.08});});
+(function loop(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;gsap.set(curR,{x:rx,y:ry});requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.car-card,.feat,.tcard').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{gsap.to(curR,{scale:2.2,opacity:.25,duration:.3});gsap.to(cur,{scale:.4,duration:.3});});
+  el.addEventListener('mouseleave',()=>{gsap.to(curR,{scale:1,opacity:.6,duration:.3});gsap.to(cur,{scale:1,duration:.3});});
+});
+
+/* ── NAV SCROLL ── */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('solid',scrollY>60));
+
+/* ── HERO INIT ── */
+gsap.set(['#l1','#l2','#l3'],{y:'112%'});
+gsap.set(['#hsub','#hbtns','.badge','#scrhint'],{opacity:0,y:20});
+gsap.set('#hvis',{x:100,opacity:0});
+gsap.set(['#ft1','#ft2'],{opacity:0,y:24});
+
+const heroTL = gsap.timeline({delay:.25});
+heroTL
+  .to('.badge',{opacity:1,y:0,duration:.6,ease:'power3.out'})
+  .to(['#l1','#l2','#l3'],{y:0,duration:1.1,stagger:.14,ease:'power4.out'},'-=.2')
+  .to('#hsub',{opacity:1,y:0,duration:.8,ease:'power3.out'},'-=.55')
+  .to('#hbtns',{opacity:1,y:0,duration:.6,ease:'power3.out'},'-=.45')
+  .to('#hvis',{x:0,opacity:1,duration:1.3,ease:'power3.out'},0.3)
+  .to('#ft1',{opacity:1,y:0,duration:.6,ease:'power3.out'},'-=.55')
+  .to('#ft2',{opacity:1,y:0,duration:.6,ease:'power3.out'},'-=.4')
+  .to('#scrhint',{opacity:1,y:0,duration:.5},'-=.3');
+
+/* ── HERO PARALLAX ── */
+gsap.to('#hvis',{y:-80,scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1.2}});
+
+/* ── FLOAT ANIMATION ── */
+gsap.to('#ft1',{y:-10,duration:2.8,yoyo:true,repeat:-1,ease:'sine.inOut',delay:.8});
+gsap.to('#ft2',{y:10,duration:3.3,yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.4});
+
+/* ── STATS ── */
+gsap.to('.stat',{opacity:1,y:0,duration:.75,stagger:.14,ease:'power3.out',scrollTrigger:{trigger:'.stats',start:'top 82%'}});
+document.querySelectorAll('.counter').forEach(c=>{
+  const t=parseFloat(c.dataset.t),dec=parseInt(c.dataset.dec||0);
+  ScrollTrigger.create({trigger:c,start:'top 82%',onEnter:()=>{
+    gsap.to({v:0},{v:t,duration:2.2,ease:'power2.out',onUpdate:function(){c.textContent=this.targets()[0].v.toFixed(dec);}});
+  }});
+});
+
+/* ── SECTION HEADERS ── */
+gsap.utils.toArray('.sec-head').forEach(h=>{gsap.to(h,{opacity:1,y:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:h,start:'top 82%'}});});
+
+/* ── FLEET ── */
+gsap.to('.car-card',{opacity:1,y:0,duration:.85,stagger:.15,ease:'power3.out',scrollTrigger:{trigger:'.fleet-grid',start:'top 80%'}});
+
+/* ── FEATURES ── */
+gsap.to('.feat',{opacity:1,y:0,duration:.65,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.feat-grid',start:'top 80%'}});
+
+/* ── STEPS ── */
+gsap.to('.step',{opacity:1,y:0,duration:.75,stagger:.15,ease:'power3.out',scrollTrigger:{trigger:'.steps',start:'top 80%'}});
+
+/* ── TESTI ── */
+gsap.to('.testi-sec .sec-head',{opacity:1,y:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.testi-sec',start:'top 80%'}});
+gsap.to('.tcard',{opacity:1,y:0,duration:.75,stagger:.15,ease:'power3.out',scrollTrigger:{trigger:'.testi-grid',start:'top 80%'}});
+
+/* ── CTA ── */
+gsap.to('.cta-title',{opacity:1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.cta-sec',start:'top 78%'}});
+gsap.from('.cta-title',{letterSpacing:'18px',duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.cta-sec',start:'top 78%'}});
+gsap.to('.cta-sub',{opacity:1,duration:.7,delay:.22,ease:'power3.out',scrollTrigger:{trigger:'.cta-sec',start:'top 78%'}});
+gsap.to('.cta-action',{opacity:1,duration:.6,delay:.44,ease:'power3.out',scrollTrigger:{trigger:'.cta-sec',start:'top 78%'}});
+
+/* ── SMOOTH HOVER: Car rotating wheels ── */
+document.querySelectorAll('.car-card').forEach(card=>{
+  card.addEventListener('mouseenter',()=>{
+    gsap.to(card.querySelectorAll('circle[stroke*="0.5"]'),{rotation:360,transformOrigin:'50% 50%',duration:.6,ease:'power2.out'});
+  });
+});
+</script>
+</body>
+</html>
